@@ -1,0 +1,50 @@
+body {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(to right, rgb(135, 255, 135),rgb(255, 255, 120));
+}
+.calculadora-grilla {
+    display: grid;
+    justify-content: center;
+    align-content: center;
+    min-height: 100vh;
+    grid-template-columns: repeat(4, 100px);
+    grid-template-rows: minmax(120px, auto) repeat(5, 100px);
+}
+/* .calculadora-grilla > button {
+    cursor: pointer;
+} 
+    Selecciona solo los botones que son hijos directos de .calculadora-grilla. */
+.calculadora-grilla > button {
+    cursor: pointer;
+    font-size: 2rem;
+    border: 1px solid white;
+    outline: none;
+    background-color: rgba(255, 255,255, .75);
+    transition: 0.1s;
+}
+.output {
+    grid-column: 1 / -1;
+    background-color: rgba(0, 0, 0, .50);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    flex-direction: column;
+    padding: 10px;
+    word-wrap: break-word;
+    word-break: break-all;/*Permite que las palabras largas se dividan y pasen a la siguiente línea si no caben.*/
+}
+
+.output .display {
+    color:black;
+    font-size: 1.7rem;
+    text-align: right;
+}
+.calculadora-grilla > button:hover {
+    background-color: rgba(255, 255, 255, .9);
+}
